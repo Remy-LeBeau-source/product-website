@@ -16,6 +16,23 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'false');
   menu.hidden = true;
 }));
+// Escape sluit het menu en zet de focus terug op de menuknop, zoals een toetsenbordgebruiker verwacht.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || menu.hidden) return;
+  menu.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.focus();
+});
+
+// Het menu laat zien in welk onderdeel je bent (aria-current), zodat je weet waar je op de pagina staat.
+const navAnkers = [...document.querySelectorAll('.nav-links a')];
+const sectieIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navAnkers.forEach(a => { if (a.getAttribute('href') === `#${e.target.id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => sectieIO.observe(s));
 
 // Reveal bij scrollen
 const io = new IntersectionObserver(entries => {
@@ -58,9 +75,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // openMail staat op window zodat tests hem kunnen vervangen
 window.openMail = window.openMail || (url => { window.location.href = url; });
 
+// Een fout wordt in gewone taal uitgelegd bij het formulier zelf (role=alert) en het veld wordt gemarkeerd; een robot die het verborgen veld invult wordt genegeerd.
+function toonFormulierFout(f, veld, tekst) {
+  const fout = f.querySelector('.form-fout');
+  [f.naam, f.email].forEach(v => v.removeAttribute('aria-invalid'));
+  fout.textContent = tekst;
+  fout.hidden = !tekst;
+  if (veld) { veld.setAttribute('aria-invalid', 'true'); veld.focus(); }
+}
+
 function handleSubmit(e) {
   e.preventDefault();
   const f = e.target;
+  if (f.website && f.website.value) return false;
+  const naam = f.naam.value.trim();
+  const email = f.email.value.trim();
+  if (!naam) { toonFormulierFout(f, f.naam, 'Vul je naam in, dan weet ik wie ik terugmail.'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toonFormulierFout(f, f.email, 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.'); return false; }
+  toonFormulierFout(f, null, '');
   const subject = encodeURIComponent(`Kennismaking aanvraag — ${f.naam.value}`);
   const body = encodeURIComponent(`Naam: ${f.naam.value}\nE-mail: ${f.email.value}\n\n${f.bericht.value}`);
   window.openMail(`mailto:info@sill-vyan.nl?subject=${subject}&body=${body}`);

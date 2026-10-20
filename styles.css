@@ -11,6 +11,18 @@
   --primary-soft: #eef2ff;
   --radius: 20px;
   --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 12px 32px -12px rgba(15, 23, 42, .12);
+  --nav-bg: rgba(248, 250, 252, .8);
+  --op-ink: #ffffff;
+  color-scheme: light;
+}
+/* Donkere modus volgt het systeem: dezelfde kleurrollen, andere waarden. De donkere blokken (uitgelichte prijs, contact) staan vast. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220; --surface: #111a2e; --alt: #0e1627; --ink: #e5e9f0; --ink-2: #aab6c8; --ink-3: #74839b; --line: #22304a;
+    --primary: #818cf8; --primary-dark: #c7d2fe; --primary-soft: #1e1b4b; --nav-bg: rgba(11, 18, 32, .82); --op-ink: #0b1220;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -12px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,6 +36,15 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; display: block; }
+
+/* Toetsenbord: een zichtbare focusrand op alles wat je kunt bedienen, en een link om het menu over te slaan. */
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 999px;
+  background: var(--primary); color: #fff; font-weight: 600; font-size: 14px;
+}
+.skip-link:focus { top: 16px; outline: 3px solid #fff; outline-offset: 2px; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 @media (min-width: 1024px) { .container { padding: 0 32px; } }
@@ -47,11 +68,11 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-sm { padding: 9px 18px; font-size: 14px; }
 .btn-lg { padding: 15px 26px; font-size: 16px; }
 .btn-block { width: 100%; }
-.btn-primary { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -8px rgba(15,23,42,.5); }
+.btn-primary { background: var(--ink); color: var(--op-ink); box-shadow: 0 8px 20px -8px rgba(15,23,42,.5); }
 .btn-primary:hover { background: var(--primary); }
 .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--ink-3); }
-.btn-white { background: #fff; color: var(--ink); }
+.btn-white { background: #fff; color: #0f172a; }
 .btn-white:hover { background: var(--primary-soft); }
 .arrow { transition: transform .2s; }
 .btn:hover .arrow { transform: translateX(3px); }
@@ -59,7 +80,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(248, 250, 252, .8);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
@@ -76,6 +97,7 @@ img { max-width: 100%; height: auto; display: block; }
 .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
 .nav-links { display: none; gap: 30px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .nav-links a:hover { color: var(--ink); }
+.nav-links a[aria-current="true"] { color: var(--ink); font-weight: 600; }
 .nav-cta { display: none; }
 .nav-toggle {
   display: flex; flex-direction: column; gap: 5px; background: none; border: 0;
@@ -255,9 +277,9 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 }
 .flow-num {
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
-  background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 18px;
+  background: var(--ink); color: var(--op-ink); font-weight: 700; margin-bottom: 18px;
 }
-.flow-step:last-child .flow-num { background: var(--primary); }
+.flow-step:last-child .flow-num { background: var(--primary); color: #fff; }
 .flow-step p { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
 
 /* Timeline */
@@ -283,10 +305,10 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
   width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
   background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 700;
 }
-.plan-featured { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 30px 60px -24px rgba(15,23,42,.5); }
+.plan-featured { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 30px 60px -24px rgba(15,23,42,.5); }
 .plan-featured .plan-desc { color: #cbd5e1; }
 .plan-featured li::before { background: rgba(255,255,255,.12); color: #fff; }
-.plan-featured .btn-primary { background: #fff; color: var(--ink); }
+.plan-featured .btn-primary { background: #fff; color: #0f172a; }
 .plan-featured .btn-primary:hover { background: var(--primary-soft); }
 .badge {
   position: absolute; top: -12px; left: 32px; padding: 5px 12px; border-radius: 999px;
@@ -321,6 +343,8 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 }
 .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: var(--primary); }
 .faq details p { padding: 0 0 22px; color: var(--ink-2); max-width: 620px; }
+.faq-meer { margin-top: 20px; font-size: 15px; color: var(--ink-2); }
+.faq-meer a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* CTA */
 .cta {
@@ -328,7 +352,7 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
   background:
     radial-gradient(circle at 85% 0%, rgba(124,58,237,.5), transparent 45%),
     radial-gradient(circle at 0% 100%, rgba(79,70,229,.45), transparent 45%),
-    var(--ink);
+    #0f172a;
   color: #fff;
 }
 @media (min-width: 768px) { .cta { padding: 120px 0; } }
@@ -349,6 +373,9 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #64748b; }
 .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
 .form-note { font-size: 14px; color: #a5b4fc; margin: 0 !important; }
+.form-fout { font-size: 14px; color: #fecaca; margin: 0 !important; }
+.contact-form input[aria-invalid="true"], .contact-form textarea[aria-invalid="true"] { border-color: #f87171; outline: 2px solid #f87171; }
+.contact-form .honingpot { display: none; }
 
 /* Footer */
 .footer { background: var(--surface); border-top: 1px solid var(--line); padding-top: 56px; }
@@ -373,4 +400,13 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .float-card { animation: none; }
   html { scroll-behavior: auto; }
+}
+
+/* Afdrukken: alleen de inhoud, zonder menu, zwevende kaartjes en formulier. */
+@media print {
+  .nav, .mobile-menu, .float-card, .skip-link, .contact-form, .hero-grid-bg { display: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .section { padding: 32px 0; }
+  .cta { background: none; color: var(--ink); padding: 32px 0; }
+  .cta p { color: var(--ink-2); }
 }
