@@ -91,7 +91,7 @@ function handleSubmit(e) {
   const naam = f.naam.value.trim();
   const email = f.email.value.trim();
   if (!naam) { toonFormulierFout(f, f.naam, 'Vul je naam in, dan weet ik wie ik terugmail.'); return false; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toonFormulierFout(f, f.email, 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toonFormulierFout(f, f.email, 'Vul een geldig e-mailadres in: met een apenstaartje en een punt erna.'); return false; }
   toonFormulierFout(f, null, '');
   const subject = encodeURIComponent(`Kennismaking aanvraag — ${f.naam.value}`);
   const body = encodeURIComponent(`Naam: ${f.naam.value}\nE-mail: ${f.email.value}\n\n${f.bericht.value}`);
