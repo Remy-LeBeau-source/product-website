@@ -1,7 +1,13 @@
-// Nav: rand bij scrollen
+// Nav: rand bij scrollen (hooguit één keer per frame, via requestAnimationFrame)
 const nav = document.querySelector('.nav');
+let scrollTick = false;
 window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 8);
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    scrollTick = false;
+  });
 }, { passive: true });
 
 // Mobiel menu
@@ -23,9 +29,15 @@ document.addEventListener('keydown', e => {
   toggle.setAttribute('aria-expanded', 'false');
   toggle.focus();
 });
+// Een tik naast het menu sluit het ook; de knop en het menu zelf zitten in header.nav en houden hun eigen gedrag.
+document.addEventListener('click', e => {
+  if (menu.hidden || nav.contains(e.target)) return;
+  menu.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+});
 
-// Het menu laat zien in welk onderdeel je bent (aria-current), zodat je weet waar je op de pagina staat.
-const navAnkers = [...document.querySelectorAll('.nav-links a')];
+// Het menu laat zien in welk onderdeel je bent (aria-current), zodat je weet waar je op de pagina staat; het mobiele menu doet mee.
+const navAnkers = [...document.querySelectorAll('.nav-links a, .mobile-menu a:not(.btn)')];
 const sectieIO = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -34,7 +46,8 @@ const sectieIO = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('main section[id]').forEach(s => sectieIO.observe(s));
 
-// Reveal bij scrollen
+// Reveal bij scrollen: trapsgewijs alleen op een breed scherm, waar kaarten naast elkaar staan; op telefoon direct.
+const stagger = matchMedia('(min-width: 900px)').matches;
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -42,9 +55,9 @@ const io = new IntersectionObserver(entries => {
       io.unobserve(e.target);
     }
   });
-}, { threshold: 0.12 });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = `${(i % 4) * 70}ms`;
+  el.style.transitionDelay = stagger ? `${(i % 4) * 70}ms` : '0ms';
   io.observe(el);
 });
 
