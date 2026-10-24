@@ -1,4 +1,4 @@
-# Website Sill-vyan
+# Website Groeipad
 
 Deze repo wordt gevuld door pathweaver-starter. Wijzig hier niets: wijzigingen worden bij de volgende uitrol overschreven.
 
