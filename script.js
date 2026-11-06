@@ -84,12 +84,6 @@ counters.forEach(c => countIO.observe(c));
 // Jaartal in footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Footer tekst aanpassen
-const footerP = document.querySelector('footer p');
-if (footerP) {
-  footerP.textContent = 'Websites, AI-automatisering en digitale groei, gevestigd in Nederland.';
-}
-
 // Contactformulier: opent e-mailprogramma (vervang later door echte backend, bv. Formspree)
 // openMail staat op window zodat tests hem kunnen vervangen
 window.openMail = window.openMail || (url => { window.location.href = url; });
